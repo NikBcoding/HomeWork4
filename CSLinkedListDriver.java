@@ -15,7 +15,7 @@ public static void main(String[] args) {
         // then implement that method below.
         //runLL1_Playlist();
         //runLL2_TodoList();
-        runLL3_CourseWaitlist();
+        //runLL3_CourseWaitlist();
         //runLL4_TextEditorLines();
         //runLL5_RecentlyContacted();
         //runLL6_ShoppingListAddAfter();
@@ -132,8 +132,8 @@ private static <E> CSLinkedList<E> copyList(CSLinkedList<E> src) {
                 addStudent("G", waitlist);
                 addStudent("H", waitlist);
                 addStudent("I", waitlist);
-                addStudent("J", waitlist);
-                addStudent("K", waitlist);
+                addStudent("J", waitlist); // this is 10th student enrolled, maxes out the capacity.
+                addStudent("K", waitlist); // starting here would be the waitlist students.
                 addStudent("L", waitlist);
                 addStudent("M", waitlist);
 
@@ -153,9 +153,9 @@ private static <E> CSLinkedList<E> copyList(CSLinkedList<E> src) {
                 if (enrolledCount < COURSE_CAPACITY) {
                     System.out.println("\nThere is room available");
                 } else {
-                    System.out.println("\nStudent(s) dropped the class...");
                     removeStudent(3, waitlist);   // remove 4th student (index 3)
                     removeStudent(4, waitlist);   // remove 5th student (index 4)
+                    System.out.println("\nStudent(s) dropped the class...");
                 }
 
                 // Print updated enrolled
@@ -203,7 +203,7 @@ private static <E> CSLinkedList<E> copyList(CSLinkedList<E> src) {
                 // Remove last slot
                 enrolled[--enrolledCount] = null;
 
-                // Someone is waiting → put them in
+                // Someone is waiting? then put them in
                 if (!waitlist.isEmpty()) {
                     String next = waitlist.removeFirst();   // get FIRST waitlisted student
                     enrolled[enrolledCount++] = next;   // add to class
